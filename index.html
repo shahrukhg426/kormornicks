@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kormornicks Solicitors — Expert Legal Services in Whitefield, Manchester</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══ RESET ═══ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1A2C6B; --navy-mid:#1F3479; --navy-light:#2A4499;
+  --gold:#2271C1; --gold-light:#5AAEE8; --gold-pale:rgba(34,113,193,0.12);
+  --white:#fff; --off-white:#F2F0EA; --stone:#F8F7F4;
+  --text-dark:#0F1923; --text-mid:#374151; --text-muted:#6B7280;
+  --border:#E5E2DC;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --r:14px; --ease:.22s ease;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text-dark);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;}
+button,a{touch-action:manipulation;} /* faster tap on mobile */
+
+/* ══ PRELOADER ══ */
+#preloader{
+  position:fixed;inset:0;z-index:9999;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  transition:opacity 1s cubic-bezier(.4,0,.2,1), visibility 1s ease;
+}
+#preloader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.pre-logo{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  opacity:0;transform:translateY(12px);
+  animation:preLogoIn .7s cubic-bezier(.22,1,.36,1) .1s both;
+}
+@keyframes preLogoIn{to{opacity:1;transform:none;}}
+.pre-logo img{
+  height:54px;width:auto;
+  filter:none;
+  /* Don't fade — just show once loaded */
+}
+.pre-name{
+  font-family:var(--serif);font-size:30px;font-weight:600;
+  color:var(--white);letter-spacing:.02em;
+  opacity:0;animation:preLogoIn .6s ease .4s both;
+}
+.pre-sub{
+  font-family:var(--sans);font-size:10px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.32);
+  opacity:0;animation:preLogoIn .6s ease .55s both;
+}
+.pre-bar-wrap{
+  width:220px;height:2px;background:rgba(255,255,255,.1);
+  border-radius:2px;overflow:hidden;
+  opacity:0;animation:preLogoIn .4s ease .65s both;
+}
+.pre-bar-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  border-radius:2px;
+  transition:width .12s linear;
+}
+
+/* ══ SCROLL PROGRESS ══ */
+#sprogress{position:fixed;top:0;left:0;right:0;height:2px;z-index:300;pointer-events:none;}
+#sprogress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .08s linear;}
+
+/* ══ CURSOR GLOW ══ */
+#cglow{pointer-events:none;position:fixed;z-index:100;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(34,113,193,.08) 0%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .5s ease;will-change:transform;}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  /* Long, very smooth ease — like oil on glass */
+  transition:
+    opacity 1.1s cubic-bezier(.16,1,.3,1),
+    transform 1.1s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+/* Base delays — JS adds per-element inline delays on top of these */
+.rd1{transition-delay:.05s;}
+.rd2{transition-delay:.15s;}
+.rd3{transition-delay:.25s;}
+.rd4{transition-delay:.35s;}
+.rd5{transition-delay:.45s;}
+.rd6{transition-delay:.55s;}
+
+/* NAV CTA responsive */
+.nav-cta-full{display:inline-flex;}
+.nav-cta-full .nav-num{display:inline;}
+@media(max-width:768px){
+  .nav-cta-full .nav-num{display:none;}
+}
+.nav.scrolled{background:#ffffff;box-shadow:0 4px 28px rgba(0,0,0,.1);border-bottom-color:rgba(255,255,255,0.15);}
+
+/* ══ RIPPLE ══ */
+.btn{position:relative;overflow:hidden;}
+.ripple-el{position:absolute;border-radius:50%;background:rgba(255,255,255,.25);transform:scale(0);animation:ripple .55s linear;pointer-events:none;}
+@keyframes ripple{to{transform:scale(4);opacity:0;}}
+
+/* ══ IMG FADE IN ══ */
+.fi{opacity:0;transition:opacity 1s cubic-bezier(.22,1,.36,1);}
+.fi.loaded{opacity:1;}
+
+/* ══ CARD GOLD ACCENT ══ */
+.pcard{border-left:3px solid transparent;transition:transform .25s ease,box-shadow .25s ease,border-left-color .25s ease;}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(13,30,61,.1);border-left-color:var(--gold);}
+.wcard{border-left:3px solid transparent;transition:box-shadow .25s ease,border-left-color .25s ease;}
+.wcard:hover{box-shadow:0 8px 28px rgba(13,30,61,.07);border-left-color:var(--gold);}
+
+/* parallax removed — was causing scroll jank */
+
+/* ═══ CONTAINER ═══ */
+.container{max-width:1180px;margin:0 auto;padding:0 48px;}
+/* Offset for fixed nav on anchor scroll */
+section[id], div[id]{scroll-margin-top:72px;}
+/* content width = 1180 - 96px padding = 1084px actual content */
+
+/* ═══ EYEBROW PILLS ═══ */
+/* style-a: pill with full border-radius (hero) */
+.pill-a{
+  display:inline-flex;align-items:center;
+  font-family:var(--sans);font-size:10.5px;font-weight:700;
+  letter-spacing:0.13em;text-transform:uppercase;
+  padding:5px 13px;border-radius:100px;
+}
+/* style-b: flat left-bottom corner — navy bg (About Us uses GOLD fill) */
+.pill-b{
+  display:inline-flex;align-items:center;
+  font-family:var(--sans);font-size:10.5px;font-weight:700;
+  letter-spacing:0.13em;text-transform:uppercase;
+  padding:5px 14px;
+  border-radius:100px 100px 100px 0;
+}
+.pill-gold{background:var(--gold);color:var(--white);}
+.pill-navy{background:var(--navy);color:var(--white);}
+.pill-outline{background:transparent;color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.18);}
+.pill-lite{background:var(--white);color:var(--text-mid);border:1px solid var(--border);}
+
+/* ═══ BUTTONS ═══ */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  padding:11px 26px;border-radius:100px;
+  cursor:pointer;border:none;transition:all var(--ease);white-space:nowrap;
+}
+.btn-gold{background:var(--gold);color:var(--white);}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(34,113,193,.35);}
+.btn-outline-w{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.35);}
+.btn-outline-w:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.07);}
+.btn-card{background:var(--gold);color:var(--white);font-size:13px;padding:9px 20px;}
+.btn-card:hover{background:var(--gold-light);}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.3);font-size:13px;padding:9px 20px;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.7);}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:#ffffff;backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:0 48px;
+  height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.nav-logo{display:flex;align-items:center;gap:0;flex-shrink:0;}
+.nav-logo img{height:44px;width:auto;display:block;}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{font-size:13.5px;font-weight:500;color:rgba(15,25,35,.72);transition:color var(--ease);}
+.nav-links a:hover{color:var(--navy);}
+.nav-actions{display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.nav-signin{font-size:13.5px;font-weight:500;color:rgba(15,25,35,.55);background:none;border:none;cursor:pointer;font-family:var(--sans);}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.nav-burger span{display:block;width:22px;height:2px;background:rgba(15,25,35,.8);border-radius:2px;transition:all .3s ease;}
+/* burger animation */
+.nav-burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-burger.is-open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.nav-burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* mobile drawer */
+.nav-drawer{
+  position:fixed;top:64px;left:0;right:0;z-index:199;
+  background:var(--navy-mid);border-top:1px solid rgba(255,255,255,.06);
+  transform:translateY(-10px);opacity:0;pointer-events:none;
+  transition:transform .32s cubic-bezier(.4,0,.2,1), opacity .28s ease;
+  padding:0;
+}
+.nav-drawer.is-open{transform:translateY(0);opacity:1;pointer-events:all;}
+.nav-drawer a{
+  display:block;font-size:15px;font-weight:500;color:rgba(255,255,255,.78);
+  padding:14px 28px;border-bottom:1px solid rgba(255,255,255,.05);
+  transition:color var(--ease), background var(--ease);
+}
+.nav-drawer a:hover{background:rgba(255,255,255,.04);color:var(--white);}
+.nav-drawer .drawer-cta{padding:18px 28px 24px;border-top:1px solid rgba(255,255,255,.08);}
+.nav-drawer .drawer-cta .btn{width:100%;justify-content:center;}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  min-height:100vh;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 48px 80px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 55% at 50% 15%,rgba(201,168,76,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+/* Hero inner text: 80% of container width (1180px container → 80% = 944px) */
+.hero-content{
+  width:80%;max-width:944px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.hero-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(201,168,76,.9);margin-bottom:22px;
+}
+.hero h1{
+  font-family:var(--serif);font-size:60px;
+  font-weight:600;line-height:1.06;color:var(--white);
+  margin-bottom:22px;
+}
+.hero-sub{
+  font-size:16px;line-height:1.75;color:rgba(255,255,255,.5);
+  max-width:450px;margin-bottom:40px;
+}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:64px;}
+/* Hero images: 80% of container */
+.hero-imgs{
+  display:grid;width:80%;max-width:944px;
+  grid-template-columns:66fr 34fr;gap:14px;
+}
+.hero-img{
+  border-radius:var(--r);overflow:hidden;background:var(--navy-light);
+  /* Container stays visible always */
+}
+.hero-img img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0;
+  transition:opacity 1.2s cubic-bezier(.22,1,.36,1);
+  /* hi-visible added by JS after preloader dismisses */
+}
+.hero-img img.hi-visible{opacity:1;}
+.hero-img:first-child{height:320px;}
+.hero-img:last-child{height:320px;}
+
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+.about{padding:96px 0;background:var(--white);}
+/* 80% of container (1180px) = 944px, but only on desktop */
+.about-inner{text-align:center;width:80%;max-width:944px;margin:0 auto;}
+.about-inner h2{
+  font-family:var(--serif);font-size:clamp(34px,4vw,52px);
+  font-weight:600;color:var(--text-dark);margin-bottom:22px;line-height:1.1;margin-top:18px;
+}
+.about-text{font-size:16px;line-height:1.8;color:var(--text-mid);margin-bottom:52px;max-width:720px;margin-left:auto;margin-right:auto;}
+.about-text strong{color:var(--text-dark);font-weight:700;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.astat{
+  border-radius:var(--r);padding:10px 20px;
+  display:flex;align-items:center;gap:16px;
+}
+.astat-gold{background:var(--gold);}
+.astat-dark1{background:var(--navy);}
+.astat-dark2{background:var(--navy-mid);}
+.astat-icon{
+  width:48px;height:48px;border-radius:10px;flex-shrink:0;
+  background:rgba(255,255,255,0.9);
+  display:flex;align-items:center;justify-content:center;
+}
+.astat-icon svg{width:24px;height:24px;}
+.astat-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:3px;}
+.astat-value{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1;}
+.astat-gold .astat-label,.astat-gold .astat-value{color:var(--white);}
+.astat-dark1 .astat-label,.astat-dark1 .astat-value,
+.astat-dark2 .astat-label,.astat-dark2 .astat-value{color:var(--white);}
+
+/* ═══════════════════════════════════════
+   PRACTICE AREAS
+═══════════════════════════════════════ */
+.practice{padding:96px 0;background:var(--off-white);}
+.practice-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;gap:20px;}
+.practice-hdr h2{
+  font-family:var(--serif);font-size:clamp(30px,3.5vw,46px);
+  font-weight:600;color:var(--text-dark);line-height:1.1;margin-top:14px;
+}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pcard{
+  background:var(--white);border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform var(--ease),box-shadow var(--ease);
+  display:flex;flex-direction:column;
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(13,30,61,.1);}
+.pcard-img{height:210px;overflow:hidden;background:var(--navy-light);}
+.pcard-img img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s;}
+.pcard:hover .pcard-img img{opacity:.95;}
+.pcard-body{padding:24px;flex:1;display:flex;flex-direction:column;}
+.pcard-body h3{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--text-dark);margin-bottom:9px;line-height:1.2;}
+.pcard-body p{font-size:13.5px;line-height:1.6;color:var(--text-muted);margin-bottom:14px;}
+.pcard-kp{list-style:none;margin-bottom:20px;flex:1;}
+.pcard-kp li{
+  font-size:13px;color:var(--text-mid);padding:2px 0;
+  display:flex;align-items:center;gap:9px;line-height:1.4;
+}
+.pcard-kp li::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;
+}
+.pcard-actions{display:flex;gap:10px;}
+
+/* ═══════════════════════════════════════
+   WHY / WHAT WE DO
+═══════════════════════════════════════ */
+.why{padding:96px 0;background:var(--white);}
+.why-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:center;}
+.why-left h2{
+  font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);
+  font-weight:600;line-height:1.15;color:var(--text-dark);margin-bottom:18px;margin-top:14px;
+}
+.why-left p{font-size:14.5px;line-height:1.8;color:var(--text-muted);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.wcard{
+  background:var(--stone);border-radius:var(--r);
+  padding:28px 24px;border:1px solid var(--border);
+  transition:box-shadow var(--ease);
+}
+.wcard:hover{box-shadow:0 8px 28px rgba(13,30,61,.07);}
+.wcard-icon{margin-bottom:16px;}
+.wcard-icon svg{width:28px;height:28px;}
+.wcard h3{font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:8px;}
+.wcard p{font-size:13px;line-height:1.65;color:var(--text-muted);}
+
+/* ═══════════════════════════════════════
+   FEATURES
+═══════════════════════════════════════ */
+.features{padding:96px 0;background:var(--off-white);}
+.features-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
+.features-left{position:sticky;top:80px;}
+.features-left h2{
+  font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);
+  font-weight:600;line-height:1.15;color:var(--text-dark);margin-bottom:18px;margin-top:14px;
+}
+.features-left h2 em{font-style:normal;color:var(--gold);}
+.features-left p{font-size:14.5px;line-height:1.8;color:var(--text-muted);}
+.flist{display:flex;flex-direction:column;gap:8px;}
+.fitem{
+  background:var(--white);border-radius:var(--r);
+  padding:20px 24px;display:flex;align-items:flex-start;gap:18px;
+  border:1px solid var(--border);transition:background var(--ease);cursor:default;
+}
+.fitem:hover{background:var(--stone);}
+.fitem-icon{
+  width:40px;height:40px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  /* No background — icon only like reference */
+}
+.fitem-icon svg{width:26px;height:26px;stroke:var(--text-muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.fitem-text h4{font-size:14.5px;font-weight:600;color:var(--text-dark);margin-bottom:4px;}
+.fitem-text p{font-size:13px;line-height:1.6;color:var(--text-muted);}
+
+/* ═══════════════════════════════════════
+   TALK TO CHAIM
+═══════════════════════════════════════ */
+.talk-chaim{
+  padding:80px 0;
+  background:#1B3A8C;
+  position:relative;overflow:hidden;
+}
+.talk-chaim::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 0% 50%,rgba(255,255,255,.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.talk-chaim-inner{
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:64px;
+  align-items:start;
+  position:relative;z-index:1;
+}
+.talk-chaim-photo-col{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.talk-chaim-photo{
+  width:220px;height:270px;
+  border-radius:var(--r);overflow:hidden;
+  background:var(--navy-light);
+  box-shadow:0 20px 60px rgba(26,44,107,.18);
+  flex-shrink:0;
+}
+.talk-chaim-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+}
+.talk-chaim-caption{
+  font-size:13px;font-weight:600;color:rgba(255,255,255,.8);
+  letter-spacing:.02em;text-align:center;
+}
+.talk-chaim-content{}
+.talk-chaim-content h2{
+  font-family:var(--serif);font-size:clamp(36px,4.5vw,58px);
+  font-weight:600;color:var(--white);line-height:1.05;
+  margin-bottom:24px;margin-top:14px;
+}
+.talk-chaim-content h2 span{
+  color:var(--gold);
+}
+.talk-chaim-cols{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:36px;
+}
+.talk-chaim-para{
+  font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.75);
+}
+.talk-chaim-para strong{color:var(--white);font-weight:700;}
+.talk-chaim-divider{
+  width:60px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:24px;
+}
+.talk-chaim-services{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;
+}
+.talk-chaim-tag{
+  font-size:12px;font-weight:600;
+  padding:5px 14px;border-radius:100px;
+  background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.2);
+  letter-spacing:.04em;
+}
+.talk-chaim-cta{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.talk-chaim-badge{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 18px;
+}
+.talk-chaim-badge svg{width:18px;height:18px;fill:var(--gold);}
+.talk-chaim-badge span{font-size:13px;font-weight:600;color:rgba(255,255,255,.8);}
+.talk-chaim-badge strong{display:block;font-size:14px;font-weight:700;color:var(--white);}
+
+/* mobile responsive */
+@media(max-width:768px){
+  .talk-chaim-inner{grid-template-columns:1fr;gap:32px;}
+  .talk-chaim-photo-col{flex-direction:row;align-items:flex-end;gap:20px;}
+  .talk-chaim-photo{width:140px;height:180px;}
+  .talk-chaim-cols{grid-template-columns:1fr;}
+  .talk-chaim-content h2{font-size:clamp(28px,8vw,40px);}
+}
+
+/* ═══════════════════════════════════════
+   TEAM
+═══════════════════════════════════════ */
+.team{padding:96px 0;background:var(--navy);}
+.team-hdr{text-align:center;margin-bottom:56px;}
+.team-hdr h2{
+  font-family:var(--serif);font-size:clamp(32px,4vw,52px);
+  font-weight:600;color:var(--white);margin-bottom:14px;margin-top:18px;line-height:1.1;
+}
+.team-hdr p{font-size:15px;color:rgba(255,255,255,.45);max-width:500px;margin:0 auto;line-height:1.7;}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.tmem{}
+.tmem-photo{
+  width:100%;aspect-ratio:3/4;overflow:hidden;
+  border-radius:var(--r);margin-bottom:16px;background:var(--navy-light);
+}
+.tmem-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s ease;}
+.tmem:hover .tmem-photo img{transform:scale(1.04);}
+.tmem-role{font-size:10.5px;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.tmem-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;}
+.tmem-name{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--white);line-height:1.2;}
+.tmem-links{display:flex;gap:6px;flex-shrink:0;margin-top:2px;}
+.tmem-link{
+  width:30px;height:30px;border-radius:7px;
+  background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background var(--ease);
+}
+.tmem-link:hover{background:var(--gold);}
+.tmem-link svg{width:13px;height:13px;fill:rgba(255,255,255,.5);transition:fill var(--ease);}
+.tmem-link:hover svg{fill:var(--navy);}
+.tmem-specs{font-size:12.5px;color:rgba(255,255,255,.4);line-height:1.55;}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+.testi{padding:96px 0;background:var(--white);}
+.testi-hdr{text-align:center;margin-bottom:52px;}
+.testi-hdr h2{
+  font-family:var(--serif);font-size:clamp(30px,4vw,50px);
+  font-weight:600;color:var(--text-dark);margin-bottom:14px;margin-top:18px;line-height:1.15;
+  max-width:520px;margin-left:auto;margin-right:auto;
+}
+.testi-hdr p{font-size:14.5px;color:var(--text-muted);max-width:420px;margin:0 auto;}
+/* slider */
+.testi-slider-wrap{
+  position:relative;overflow:hidden;margin-bottom:36px;
+  cursor:grab;
+  /* show partial 3rd card: mask right edge softly */
+}
+.testi-slider{
+  display:flex;gap:18px;
+  transition:transform .55s cubic-bezier(.4,0,.2,1);
+  cursor:grab;user-select:none;will-change:transform;
+}
+.testi-slider.is-dragging{transition:none;cursor:grabbing;}
+/* Desktop: each card = 47% so 2 full + 6% of 3rd showing */
+.tcard{
+  background:var(--stone);border-radius:var(--r);
+  padding:30px 28px;border:1px solid var(--border);
+  flex:0 0 calc(47% - 9px);min-width:calc(47% - 9px);
+  opacity:1;pointer-events:all;
+  transition:opacity .3s ease;
+}
+.tcard-quote{
+  font-family:var(--serif);font-size:17px;font-style:italic;
+  line-height:1.65;color:var(--text-dark);margin-bottom:24px;
+}
+.tcard-author{display:flex;align-items:center;justify-content:space-between;}
+.tcard-info{}
+.tcard-name{font-size:14px;font-weight:600;color:var(--text-dark);margin-bottom:2px;}
+.tcard-title{font-size:12px;color:var(--text-muted);}
+.tcard-li{
+  width:30px;height:30px;background:var(--off-white);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.tcard-li svg{width:13px;height:13px;fill:var(--text-muted);}
+.testi-nav{display:flex;justify-content:center;gap:10px;}
+.tnav-btn{
+  width:42px;height:42px;border-radius:50%;
+  border:1.5px solid var(--border);background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all var(--ease);
+}
+.tnav-btn:hover{border-color:var(--navy);background:var(--navy);}
+.tnav-btn svg{width:15px;height:15px;stroke:var(--text-muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--ease);}
+.tnav-btn:hover svg{stroke:var(--white);}
+
+/* ═══════════════════════════════════════
+   FAQ
+═══════════════════════════════════════ */
+.faq{padding:96px 0;background:var(--navy);position:relative;overflow:hidden;}
+/* animated grid lines */
+.faq-lines{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.faq-lines::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridScroll 12s linear infinite;
+}
+.faq-lines::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,var(--navy) 0%,transparent 20%,transparent 80%,var(--navy) 100%);
+}
+@keyframes gridScroll{from{background-position:0 0;}to{background-position:60px 60px;}}
+/* corner accent lines */
+.faq-accent{position:absolute;pointer-events:none;}
+.faq-accent-tl{top:0;left:0;width:180px;height:180px;}
+.faq-accent-br{bottom:0;right:0;width:180px;height:180px;transform:rotate(180deg);}
+.faq-accent line{stroke:rgba(201,168,76,.18);stroke-width:1;}
+
+.faq-hdr{text-align:center;margin-bottom:52px;position:relative;z-index:1;}
+.faq-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);margin-bottom:14px;
+}
+.faq-hdr h2{
+  font-family:var(--serif);font-size:clamp(32px,4vw,56px);
+  font-weight:600;color:var(--white);margin-bottom:14px;line-height:1.06;
+}
+.faq-hdr p{font-size:14.5px;color:rgba(255,255,255,.35);max-width:480px;margin:0 auto;}
+.faq-list{max-width:740px;margin:0 auto;position:relative;z-index:1;}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.1);}
+.faq-item:first-child{border-top:1px solid rgba(255,255,255,.1);}
+.faq-trigger{
+  width:100%;padding:19px 0;display:flex;align-items:center;gap:16px;
+  cursor:pointer;background:none;border:none;text-align:left;
+}
+.faq-num{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.4);
+  font-family:var(--sans);transition:all var(--ease);
+}
+.faq-item.open .faq-num{background:var(--gold);color:var(--navy);}
+.faq-q{flex:1;font-family:var(--sans);font-size:15px;font-weight:500;color:rgba(255,255,255,.82);line-height:1.4;}
+.faq-chevron{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform var(--ease),border-color var(--ease);
+}
+.faq-chevron svg{width:13px;height:13px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.faq-item.open .faq-chevron{transform:rotate(180deg);border-color:rgba(201,168,76,.4);}
+.faq-item.open .faq-chevron svg{stroke:var(--gold);}
+.faq-answer{
+  max-height:0;overflow:hidden;
+  transition:max-height .38s cubic-bezier(.4,0,.2,1),padding .28s ease;
+  padding-left:44px;padding-right:16px;
+}
+.faq-item.open .faq-answer{max-height:300px;padding-bottom:18px;}
+.faq-answer p{font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.4);}
+
+/* ═══════════════════════════════════════
+   CONTACT SECTION
+═══════════════════════════════════════ */
+.contact{padding:96px 0;background:var(--white);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-left{}
+.contact-left .pill-b{margin-bottom:20px;}
+.contact-left h2{
+  font-family:var(--serif);font-size:clamp(30px,3.5vw,44px);
+  font-weight:600;color:var(--text-dark);line-height:1.15;margin-bottom:24px;margin-top:14px;
+}
+.contact-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;}
+.contact-row-icon{
+  width:34px;height:34px;border-radius:8px;background:var(--off-white);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.contact-row-icon svg{width:16px;height:16px;fill:var(--navy);}
+.contact-row-text{font-size:14px;color:var(--text-mid);line-height:1.6;}
+.contact-right{
+  background:var(--stone);border-radius:var(--r);
+  padding:36px;border:1px solid var(--border);
+}
+.contact-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.contact-form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.contact-form-group label{font-size:12px;font-weight:600;color:var(--text-mid);letter-spacing:.04em;}
+.contact-form-group input,
+.contact-form-group textarea{
+  font-family:var(--sans);font-size:14px;color:var(--text-dark);
+  background:var(--white);border:1px solid var(--border);border-radius:8px;
+  padding:11px 14px;outline:none;transition:border-color var(--ease);resize:none;
+}
+.contact-form-group input:focus,
+.contact-form-group textarea:focus{border-color:var(--navy);}
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder{color:var(--text-muted);}
+.contact-form-group textarea{height:110px;}
+.btn-send{width:100%;justify-content:center;padding:13px;font-size:15px;}
+
+/* ═══════════════════════════════════════
+   CTA BANNER
+═══════════════════════════════════════ */
+.cta{padding:0 0 80px;background:var(--white);}
+.cta-box{
+  background:var(--navy);border-radius:18px;
+  padding:40px 52px;display:flex;align-items:center;gap:32px;
+  position:relative;overflow:hidden;
+}
+/* animated corner lines on CTA */
+.cta-box::before{
+  content:'';position:absolute;top:-60px;left:-60px;
+  width:200px;height:200px;pointer-events:none;
+  border:1px solid rgba(201,168,76,.12);border-radius:50%;
+  animation:rotateSlow 20s linear infinite;
+}
+.cta-box::after{
+  content:'';position:absolute;bottom:-80px;right:-80px;
+  width:280px;height:280px;pointer-events:none;
+  border:1px solid rgba(201,168,76,.08);border-radius:50%;
+  animation:rotateSlow 28s linear infinite reverse;
+}
+@keyframes rotateSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.cta-icon-wrap{
+  /* big golden document icon, no background box */
+  flex-shrink:0;position:relative;z-index:1;
+}
+.cta-icon-wrap svg{width:72px;height:72px;}
+.cta-text{flex:1;position:relative;z-index:1;}
+.cta-text h3{
+  font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);
+  font-weight:600;color:var(--white);margin-bottom:8px;line-height:1.2;
+}
+.cta-text p{font-size:14px;color:rgba(255,255,255,.42);line-height:1.6;max-width:420px;}
+.cta-action{flex-shrink:0;position:relative;z-index:1;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{background:var(--navy);padding-top:60px;}
+/* inner 1: logo + 4 nav columns */
+.footer-top{
+  display:grid;grid-template-columns:220px 1fr 1fr 1fr 1fr;
+  gap:60px;padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.footer-logo img{height:70px;width:auto;margin-bottom:0;}
+.footer-logo-desc{display:none;font-size:13px;line-height:1.75;color:rgba(255,255,255,.45);}
+.footer-col-title{
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);margin-bottom:18px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a{font-size:13.5px;color:rgba(255,255,255,.5);transition:color var(--ease);}
+.footer-col ul a:hover{color:var(--white);}
+/* inner 2: desc | contact | social */
+.footer-mid{
+  display:grid;grid-template-columns:1.2fr 1.4fr 1fr;
+  gap:40px;padding:40px 0;
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.footer-desc{font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.45);max-width:280px;}
+.footer-desc-desktop{} /* visible desktop by default */
+.footer-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:13px;}
+.footer-contact-item svg{width:14px;height:14px;fill:var(--gold-light);margin-top:3px;flex-shrink:0;}
+.footer-contact-item span{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6;}
+.footer-socials{display:flex;gap:8px;flex-wrap:wrap;}
+.fsoc-btn{
+  width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.10);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background var(--ease);
+}
+.fsoc-btn:hover{background:var(--gold);}
+.fsoc-btn svg{width:15px;height:15px;fill:rgba(255,255,255,.65);transition:fill var(--ease);}
+.fsoc-btn:hover svg{fill:var(--white);}
+/* inner 3: copyright | links | back top */
+.footer-bot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;gap:20px;flex-wrap:wrap;
+  background:#ffffff;margin:0 -48px;padding-left:48px;padding-right:48px;
+}
+.footer-bot-copy{font-size:12px;color:rgba(15,25,35,.55);order:3;}
+.footer-bot-links{display:flex;gap:22px;}
+.footer-bot-links a{font-size:12px;color:rgba(15,25,35,.55);transition:color var(--ease);}
+.footer-bot-links a:hover{color:var(--navy);}
+.footer-back-top{
+  font-size:12px;color:rgba(15,25,35,.55);background:none;border:none;
+  font-family:var(--sans);cursor:pointer;display:flex;align-items:center;gap:5px;
+  transition:color var(--ease);
+}
+.footer-back-top:hover{color:var(--navy);}
+
+/* ═══════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{animation:fadeUp .6s ease both .1s;}
+.hero h1{animation:fadeUp .7s ease both .25s;}
+.hero-sub{animation:fadeUp .7s ease both .4s;}
+.hero-ctas{animation:fadeUp .7s ease both .52s;}
+.hero-imgs{animation:fadeUp .8s ease both .65s;}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — TABLET
+═══════════════════════════════════════ */
+@media(max-width:1024px){
+  .container{padding:0 28px;}
+  .nav-inner{padding:0 28px;}
+  .hero{padding:110px 28px 70px;}
+  .tgrid{grid-template-columns:repeat(2,1fr);gap:24px;}
+  .footer-top{grid-template-columns:180px 1fr 1fr;gap:28px;}
+  .footer-mid{grid-template-columns:1fr 1fr;gap:28px;}
+  .pgrid{grid-template-columns:1fr 1fr;}
+  .why-inner{grid-template-columns:1fr;gap:48px;}
+  .features-inner{grid-template-columns:1fr;gap:40px;}
+  .features-left{position:static;}
+  .contact-inner{grid-template-columns:1fr;gap:48px;}
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — TABLET
+═══════════════════════════════════════ */
+@media(max-width:768px){
+  /* ── BASE ── */
+  .container{padding:0 18px;}
+  *{-webkit-tap-highlight-color:transparent;}
+
+  /* ── NAV ── */
+  .nav-inner{padding:0 18px;height:60px;}
+  .nav-links{display:none;}
+  .nav-signin{display:none;}
+  .nav-actions .btn{font-size:13px;padding:10px 16px;border-radius:100px;}
+  .nav-burger{display:flex;}
+  .nav-burger span{width:24px;height:2px;}
+
+  /* ── HERO ── */
+  .hero{padding:90px 18px 52px;min-height:auto;text-align:center;}
+  .hero-content{width:100%;max-width:100%;}
+  .hero-eyebrow{font-size:9.5px;letter-spacing:.12em;margin-bottom:16px;}
+  .hero h1{font-size:clamp(30px,8.5vw,46px);line-height:1.1;margin-bottom:16px;}
+  .hero-sub{font-size:14.5px;line-height:1.7;margin-bottom:32px;max-width:100%;}
+  .hero-ctas{flex-direction:column;align-items:center;gap:10px;margin-bottom:40px;}
+  .hero-ctas .btn{width:100%;max-width:300px;justify-content:center;padding:13px 20px;font-size:14px;}
+  .hero-imgs{width:100%!important;max-width:100%!important;grid-template-columns:3fr 2fr;gap:8px;}
+  .hero-img:first-child,.hero-img:last-child{height:190px;display:block;}
+
+  /* ── ABOUT ── */
+  .about{padding:56px 0;}
+  .about-inner{width:100%;max-width:100%;text-align:center;}
+  .about-inner h2{font-size:clamp(26px,7vw,38px);margin-bottom:16px;}
+  .about-text{font-size:14.5px;margin-bottom:36px;}
+  .about-stats{grid-template-columns:1fr;gap:10px;}
+  .astat{padding:14px 18px;border-radius:12px;}
+  .astat-value{font-size:30px;}
+  .astat-icon{width:42px;height:42px;}
+
+  /* ── PRACTICE ── */
+  .practice{padding:56px 0;}
+  .practice-hdr{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:24px;}
+  .practice-hdr h2{font-size:clamp(24px,7vw,36px);}
+  .pgrid{grid-template-columns:1fr;gap:16px;}
+  .pcard-img{height:180px;}
+  .pcard-body{padding:20px;}
+  .pcard-body h3{font-size:19px;}
+  .pcard-kp li{font-size:13px;}
+  .pcard-actions{gap:8px;}
+  .pcard-actions .btn{font-size:13px;padding:9px 16px;}
+
+  /* ── WHY ── */
+  .why{padding:56px 0;}
+  .why-inner{grid-template-columns:1fr;gap:36px;}
+  .why-left h2{font-size:clamp(24px,7vw,36px);}
+  .why-left p{font-size:14px;}
+  .why-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .wcard{padding:22px 18px;}
+  .wcard h3{font-size:14px;}
+  .wcard p{font-size:12.5px;}
+
+  /* ── FEATURES ── */
+  .features{padding:56px 0;}
+  .features-inner{grid-template-columns:1fr;gap:32px;}
+  .features-left{position:static;}
+  .features-left h2{font-size:clamp(24px,7vw,36px);}
+  .features-left p{font-size:14px;}
+  .flist{gap:8px;}
+  .fitem{padding:16px 18px;gap:14px;}
+  .fitem-text h4{font-size:14px;}
+  .fitem-text p{font-size:12.5px;}
+
+  /* ── TEAM ── */
+  .team{padding:56px 0;}
+  .team-hdr{margin-bottom:36px;}
+  .team-hdr h2{font-size:clamp(26px,7vw,40px);}
+  .team-hdr p{font-size:14px;}
+  .tgrid{grid-template-columns:1fr 1fr;gap:16px;}
+  .tmem-photo{aspect-ratio:3/4;border-radius:12px;margin-bottom:12px;}
+  .tmem-role{font-size:10px;}
+  .tmem-name{font-size:15px;}
+  .tmem-specs{font-size:11.5px;}
+  .tmem-link{width:28px;height:28px;}
+
+  /* ── TESTIMONIALS ── */
+  .testi{padding:56px 0;}
+  .testi-hdr h2{font-size:clamp(24px,7vw,36px);}
+  .testi-slider-wrap{cursor:grab;}
+  .tcard{padding:22px;min-height:auto;}
+  .tcard-quote{font-size:13.5px;line-height:1.7;}
+  .tcard-name{font-size:14px;}
+  .tcard-title{font-size:12px;}
+
+  /* ── FAQ ── */
+  .faq{padding:56px 0;}
+  .faq-hdr h2{font-size:clamp(24px,7vw,36px);}
+  .faq-q{font-size:14px;}
+  .faq-answer{padding-left:36px;padding-right:12px;}
+  .faq-answer p{font-size:13px;}
+
+  /* ── CONTACT ── */
+  .contact{padding:56px 0;}
+  .contact-inner{grid-template-columns:1fr;gap:36px;}
+  .contact-left h2{font-size:clamp(24px,7vw,36px);}
+  .contact-form-row{grid-template-columns:1fr;gap:0;}
+  .contact-right{padding:24px 20px;}
+  .contact-form-group input,
+  .contact-form-group textarea{font-size:16px;} /* prevents iOS zoom */
+  .btn-send{font-size:15px;padding:14px;}
+
+  /* ── CTA BANNER ── */
+  .cta{padding:0 0 52px;}
+  .cta-box{flex-direction:column;align-items:flex-start;padding:28px 22px;border-radius:16px;gap:18px;}
+  .cta-icon-wrap svg{width:56px;height:56px;}
+  .cta-text h3{font-size:clamp(18px,5vw,24px);}
+  .cta-text p{font-size:13.5px;}
+  .cta-action{width:100%;}
+  .cta-action .btn{width:100%;justify-content:center;padding:13px;}
+
+  /* ── FOOTER ── */
+  footer{padding-top:44px;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px 20px;}
+  .footer-logo{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;}
+  .footer-logo img{height:52px;}
+  .footer-logo-desc{display:block;font-size:13px;line-height:1.7;color:rgba(255,255,255,.38);}
+  .footer-col-title{font-size:10.5px;margin-bottom:14px;}
+  .footer-col ul{gap:9px;}
+  .footer-col ul a{font-size:13px;}
+  .footer-mid{grid-template-columns:1fr;gap:24px;padding:32px 0;}
+  .footer-desc-desktop{display:none;}
+  .footer-contact-item span{font-size:13px;}
+  .footer-bot{
+    flex-direction:column;align-items:flex-start;gap:14px;
+    margin:0 -18px;padding-left:18px;padding-right:18px;
+  }
+  .footer-bot-links{flex-wrap:wrap;gap:10px 16px;}
+  .footer-bot-links a{font-size:11.5px;}
+  .footer-bot-copy{font-size:11.5px;}
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (< 480px)
+═══════════════════════════════════════ */
+@media(max-width:480px){
+  .container{padding:0 16px;}
+
+  /* Hero both images side by side */
+  .hero-imgs{grid-template-columns:3fr 2fr!important;width:100%!important;max-width:100%!important;}
+  .hero-img:first-child{height:160px;}
+  .hero-img:last-child{height:160px;display:block;}
+
+  /* Why cards single col */
+  .why-grid{grid-template-columns:1fr;gap:10px;}
+
+  /* Team single col */
+  .tgrid{grid-template-columns:1fr 1fr;gap:14px;}
+  .tmem-photo{aspect-ratio:1/1;}
+
+  /* Footer single col */
+  .footer-top{grid-template-columns:1fr;gap:24px;}
+  .footer-bot{margin:0 -16px;padding-left:16px;padding-right:16px;}
+
+  /* Stats 2-col */
+  .about-stats{grid-template-columns:1fr 1fr;gap:8px;}
+  .astat:last-child{grid-column:1/-1;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ PRELOADER ════ -->
+<div id="preloader">
+  <div class="pre-logo">
+    <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777977075011_uuvd6es.jpg" alt="Kormornicks Solicitors">
+    <span class="pre-name">Kormornicks Solicitors</span>
+    <span class="pre-sub">Whitefield, Manchester</span>
+  </div>
+  <div class="pre-bar-wrap"><div class="pre-bar-fill" id="preBar"></div></div>
+</div>
+
+<!-- ════ SCROLL PROGRESS ════ -->
+<div id="sprogress"><div id="sprogress-fill"></div></div>
+
+<!-- ════ CURSOR GLOW ════ -->
+<div id="cglow"></div>
+
+<!-- ════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777977075011_uuvd6es.jpg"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"
+           alt="Kormornicks Solicitors" onerror="this.style.display='none'">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#practice">Practice Areas</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#fees">Our Fees</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:01617967000" class="btn btn-gold nav-cta-full">Free Chat<span class="nav-num"> — 0161 796 7000</span></a>
+      <button class="nav-burger" id="burger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="drawer">
+  <a href="#about">About</a>
+  <a href="#practice">Practice Areas</a>
+  <a href="#team">Our Team</a>
+  <a href="#fees">Our Fees</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+  <div class="drawer-cta">
+    <a href="tel:01617967000" class="btn btn-gold">Call Free — 0161 796 7000</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <p class="hero-eyebrow">Authorised &amp; Regulated by the Solicitors Regulation Authority — Whitefield, Manchester</p>
+    <h1>Trusted Legal Advice<br>for Every Stage of Life</h1>
+    <p class="hero-sub">From buying your first home to protecting your family's future with a Will or Lasting Power of Attorney — Kormornicks Solicitors has served the Whitefield, Bury and Prestwich communities with expert, personal legal care for decades.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-gold">Free Chat — 0161 796 7000</a>
+      <a href="#practice" class="btn btn-outline-w">View Our Services</a>
+    </div>
+  </div>
+  <div class="hero-imgs" style="width:80%;max-width:944px;">
+    <div class="hero-img">
+      <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832608742_83hyk60.webp" alt="Legal expertise" loading="eager">
+    </div>
+    <div class="hero-img">
+      <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832607556_ldlyq90.webp" alt="Solicitors at work" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     ABOUT
+════════════════════════════════════ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <span class="pill-b pill-gold reveal">About Us</span>
+      <h2 class="reveal rd1">An Established Name You Can Trust</h2>
+      <p class="about-text reveal rd2">
+        Kormornicks Solicitors is a division of <strong>A.S. Matthews Limited</strong>, authorised and regulated by the Solicitors Regulation Authority (SRA No. 561754). Based at 136 Park Lane, Whitefield, Manchester, we have an established and trusted name within the <strong>Whitefield, Bury, Radcliffe, Sunnybank and Prestwich</strong> areas for delivering expert legal advice across a wide range of private client legal services. Whether you need help buying a home, protecting your estate, or planning for the future, our experienced team is here to guide you every step of the way.
+      </p>
+      <div class="about-stats">
+        <div class="astat astat-dark1 reveal rd3">
+          <div class="astat-icon">
+            <svg viewBox="0 0 24 24" fill="rgba(13,30,61,.6)"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div>
+            <div class="astat-label">Satisfied Clients</div>
+            <div class="astat-value">1,000+</div>
+          </div>
+        </div>
+        <div class="astat astat-gold reveal rd4">
+          <div class="astat-icon">
+            <svg viewBox="0 0 24 24" fill="rgba(13,30,61,.7)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 15H11v-6l-2 .01V9.5l3.5-.01V17zm0-9.5c-.83 0-1.5-.67-1.5-1.5S11.67 4.5 12.5 4.5 14 5.17 14 6s-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <div>
+            <div class="astat-label">Years of Experience</div>
+            <div class="astat-value">15+</div>
+          </div>
+        </div>
+        <div class="astat astat-dark2 reveal rd5">
+          <div class="astat-icon">
+            <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.9)"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+          </div>
+          <div>
+            <div class="astat-label">Practice Areas</div>
+            <div class="astat-value">6</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     PRACTICE AREAS
+════════════════════════════════════ -->
+<section class="practice" id="practice">
+  <div class="container">
+    <div class="practice-hdr reveal">
+      <div>
+        <span class="pill-b pill-navy">What We Do</span>
+        <h2>Our Practice Areas</h2>
+      </div>
+      <a href="#contact" class="btn btn-gold" style="flex-shrink:0">Get a Free Chat →</a>
+    </div>
+    <div class="pgrid">
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832603674_ip086yz.webp" alt="Residential Conveyancing" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Residential Conveyancing</h3>
+          <p>Professional and efficient conveyancing for buyers and sellers, helping make your move as smooth and fast as possible.</p>
+          <ul class="pcard-kp">
+            <li>Sale &amp; purchase of freehold and leasehold property</li>
+            <li>Buy-to-let, shared ownership &amp; re-mortgages</li>
+            <li>Auction sales, transfers of equity &amp; new-builds</li>
+          </ul>
+          <div class="pcard-actions"><a href="tel:01617967000" class="btn btn-card">Call Us</a><a href="#fees" class="btn btn-ghost">See Fees →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777978968514_a057jz8.jpeg" alt="Wills & Probate" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Wills &amp; Probate</h3>
+          <p>Protect your loved ones and your legacy with expertly drafted Wills and comprehensive probate administration services.</p>
+          <ul class="pcard-kp">
+            <li>Complex Wills &amp; inheritance tax planning</li>
+            <li>Contentious and non-contentious probate</li>
+            <li>Halachic implications &amp; estate administration</li>
+          </ul>
+          <div class="pcard-actions"><a href="tel:01617967000" class="btn btn-card">Call Us</a><a href="#contact" class="btn btn-ghost">Enquire →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777979275745_cxe479h.jpeg" alt="Lasting Power of Attorney" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Lasting Power of Attorney</h3>
+          <p>Ensure the right people can act on your behalf if you ever lose the mental capacity to make decisions yourself.</p>
+          <ul class="pcard-kp">
+            <li>Property &amp; financial affairs LPA</li>
+            <li>Health &amp; welfare LPA</li>
+            <li>Court of Protection applications</li>
+          </ul>
+          <div class="pcard-actions"><a href="tel:01617967000" class="btn btn-card">Call Us</a><a href="#contact" class="btn btn-ghost">Enquire →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777979163975_g5p5rni.jpeg" alt="Equity Release" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Equity Release</h3>
+          <p>Access the wealth tied up in your home to boost retirement income or fund major life expenses, with clear and honest advice.</p>
+          <ul class="pcard-kp">
+            <li>Lifetime mortgage &amp; home reversion schemes</li>
+            <li>Independent, regulated legal guidance</li>
+            <li>Plain-English advice at every stage</li>
+          </ul>
+          <div class="pcard-actions"><a href="tel:01617967000" class="btn btn-card">Call Us</a><a href="#contact" class="btn btn-ghost">Enquire →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777979412819_j017kko.jpeg" alt="Cohabitation" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Cohabitation Agreements</h3>
+          <p>Protecting unmarried couples' rights and interests in property and finances — planning ahead for peace of mind.</p>
+          <ul class="pcard-kp">
+            <li>Cohabitation &amp; living-together agreements</li>
+            <li>Property ownership disputes &amp; declarations of trust</li>
+            <li>Separation advice for unmarried couples</li>
+          </ul>
+          <div class="pcard-actions"><a href="tel:01617967000" class="btn btn-card">Call Us</a><a href="#contact" class="btn btn-ghost">Enquire →</a></div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-img"><img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777832597674_prne37d.webp" alt="Intestacy" loading="lazy"></div>
+        <div class="pcard-body">
+          <h3>Intestacy &amp; Estate Planning</h3>
+          <p>When someone dies without a Will, intestacy rules apply. We help families navigate the process and plan ahead to avoid complications.</p>
+          <ul class="pcard-kp">
+            <li>Intestacy rules &amp; estate distribution advice</li>
+            <li>Letters of administration</li>
+            <li>Estate planning to protect future generations</li>
+          </ul>
+          <div class="pcard-actions"><a href="tel:01617967000" class="btn btn-card">Call Us</a><a href="#contact" class="btn btn-ghost">Enquire →</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════ -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left">
+        <span class="pill-b pill-navy">Why Choose Us</span>
+        <h2>Delivering trusted legal solutions with a personal touch</h2>
+        <p>For decades, Kormornicks Solicitors has been the go-to firm for clients across Whitefield, Bury, Radcliffe and Prestwich. We pride ourselves on building lasting relationships — not just handling cases. Every client receives clear advice, prompt responses and competitive fees.</p>
+      </div>
+      <div class="why-grid">
+        <div class="wcard">
+          <div class="wcard-icon">
+            <svg viewBox="0 0 30 30" fill="none"><path d="M15 3L4 9v5c0 6.9 4.8 13.3 11 14.9 6.2-1.6 11-8 11-14.9V9L15 3z" stroke="#2271C1" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>SRA Regulated</h3>
+          <p>Fully authorised and regulated by the Solicitors Regulation Authority (561754) — your guarantee of professional standards.</p>
+        </div>
+        <div class="wcard">
+          <div class="wcard-icon">
+            <svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="10" r="5" stroke="#2271C1" stroke-width="1.6"/><path d="M5 26c0-5.52 4.48-10 10-10s10 4.48 10 10" stroke="#2271C1" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Experienced Solicitors</h3>
+          <p>Our senior solicitors — including Wendy Franks and Cyril Rose — bring decades of specialist expertise to every matter.</p>
+        </div>
+        <div class="wcard">
+          <div class="wcard-icon">
+            <svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="11" stroke="#2271C1" stroke-width="1.6"/><path d="M10 15l3.5 3.5 6.5-7" stroke="#2271C1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Local Knowledge</h3>
+          <p>Rooted in Whitefield and the surrounding communities, we understand the local property market and client needs inside out.</p>
+        </div>
+        <div class="wcard">
+          <div class="wcard-icon">
+            <svg viewBox="0 0 30 30" fill="none"><rect x="5" y="11" width="20" height="14" rx="3" stroke="#2271C1" stroke-width="1.6"/><path d="M10 11V9a5 5 0 0110 0v2" stroke="#2271C1" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Transparent Fees</h3>
+          <p>Clear, competitive pricing with no hidden surprises. We publish our conveyancing fee ranges so you always know where you stand.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FEATURES
+════════════════════════════════════ -->
+<section class="features" id="services">
+  <div class="container">
+    <div class="features-inner">
+      <div class="features-left">
+        <span class="pill-b pill-lite">Features</span>
+        <h2>Everything you need for <em>cutting-edge</em> legal support</h2>
+        <p>From personal matters to complex business transactions, our multilingual team is equipped to handle the full spectrum of legal challenges you may face.</p>
+      </div>
+      <div class="flist">
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 12h10M7 8h7M7 16h5"/></svg></div>
+          <div class="fitem-text"><h4>Immigration Visa Applications &amp; Appeals</h4><p>Expert guidance on all visa categories, appeals and settlement applications under UK immigration law.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.52 3.83 10.71 9 12 5.17-1.29 9-6.48 9-12V7L12 2z"/></svg></div>
+          <div class="fitem-text"><h4>Family Law &amp; Mediation</h4><p>Divorce, child arrangements, financial orders and family mediation handled with sensitivity and expertise.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><rect x="9" y="13" width="6" height="8"/></svg></div>
+          <div class="fitem-text"><h4>Residential Conveyancing</h4><p>Buying your first home or moving property — we guide you through every step of the conveyancing process.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="3"/><path d="M8 7V5a4 4 0 018 0v2"/></svg></div>
+          <div class="fitem-text"><h4>Commercial Property Transactions</h4><p>Acquisitions, disposals, leases and landlord/tenant disputes for business clients of all sizes.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div>
+          <div class="fitem-text"><h4>Personal Injury Claims</h4><p>No-win no-fee compensation claims for road traffic accidents, workplace injuries and medical negligence.</p></div>
+        </div>
+        <div class="fitem">
+          <div class="fitem-icon"><svg viewBox="0 0 24 24"><path d="M12 2l-9 5v7c0 5.25 3.83 10.15 9 11.35C17.17 24.15 21 19.25 21 14V7L12 2z"/></svg></div>
+          <div class="fitem-text"><h4>Business Law &amp; Commercial Litigation</h4><p>Contract drafting, intellectual property, dispute resolution and business advisory services.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     TALK TO CHAIM
+════════════════════════════════════ -->
+<section class="talk-chaim" id="team">
+  <div class="container">
+    <div class="talk-chaim-inner reveal">
+
+      <div class="talk-chaim-photo-col">
+        <div class="talk-chaim-photo">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAMCAgoKCgoKCgoKCgoKCgoICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoICAgICgoKCAgNDQoIDQgICgg" alt="Chaim (Cyril) Rose" style="display:none;" onerror="this.style.display='none'">
+          <!-- We embed the Chaim photo from the team grid photo data -->
+          <img id="chaimPhoto" alt="Chaim (Cyril) Rose" src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777907093061_lt4i8mz.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+        </div>
+        <div class="talk-chaim-caption">Chaim (Cyril) Rose<br><span style="color:var(--text-muted);font-weight:400;">Partner &amp; Senior Solicitor</span></div>
+      </div>
+
+      <div class="talk-chaim-content">
+        <span class="pill-b pill-gold" style="margin-bottom:18px;display:inline-flex;">Talk to Chaim</span>
+        
+        <div class="talk-chaim-divider"></div>
+        <div class="talk-chaim-cols">
+          <p class="talk-chaim-para">
+            A solicitor specialising in advising and drafting complex wills, probates, lasting powers of attorney and inheritance tax planning — with an in-depth understanding of the <strong>Halachic implications</strong> relating to wills and their interaction with the laws of England, as well as extensive experience of discretionary and other tax-saving trusts.
+          </p>
+          <p class="talk-chaim-para">
+            With <strong>over 100 years of combined experience</strong>, the solicitors at Kormornicks offer a comprehensive service dealing with the legal aspects of life, offering expert legal know-how in <strong>plain and simple language</strong>.
+          </p>
+        </div>
+
+        <div class="talk-chaim-services">
+          <span class="talk-chaim-tag">Wills &amp; Probate</span>
+          <span class="talk-chaim-tag">Trusts Specialists</span>
+          <span class="talk-chaim-tag">Lasting Power of Attorney</span>
+          <span class="talk-chaim-tag">Inheritance Tax Planning</span>
+          <span class="talk-chaim-tag">Halachic Law</span>
+          <span class="talk-chaim-tag">Discretionary Trusts</span>
+          <span class="talk-chaim-tag">Tax-Saving Trusts</span>
+          <span class="talk-chaim-tag">SRA Regulated</span>
+        </div>
+
+        <div class="talk-chaim-cta">
+          <a href="tel:01617967000" class="btn btn-gold btn-ripple">📞 0161 796 7000</a>
+          <a href="mailto:c.rose@kormornicks.co.uk" class="btn btn-ghost">c.rose@kormornicks.co.uk</a>
+        </div>
+
+        <div style="margin-top:24px;display:flex;align-items:center;gap:12px;">
+          <div class="talk-chaim-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.52 3.83 10.71 9 12 5.17-1.29 9-6.48 9-12V7L12 2z"/></svg>
+            <div><span>Regulated by the</span><strong>Solicitors Regulation Authority</strong></div>
+          </div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);max-width:180px;line-height:1.5;">Visit <a href="https://kormornicks.co.uk" style="color:rgba(255,220,100,1);font-weight:600;">kormornicks.co.uk</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<script>
+/* Copy Chaim's photo from the team grid into the Talk to Chaim section */
+(function(){
+  var teamPhotos = document.querySelectorAll('.tmem-photo img');
+  var target = document.getElementById('chaimPhoto');
+  if(target && teamPhotos.length > 0){
+    // First team member is Chaim
+    target.src = teamPhotos[0].src;
+  }
+})();
+</script>
+
+<!-- ════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════ -->
+<section class="testi" id="testimonials">
+  <div class="container">
+    <div class="testi-hdr reveal">
+      <span class="pill-b pill-navy">Testimonials</span>
+      <h2>Trusted by clients from various backgrounds</h2>
+      <p>See what our clients have to say about their experience with Medlock Solicitors.</p>
+    </div>
+    <div class="testi-slider-wrap">
+      <div class="testi-slider" id="slider">
+
+        <div class="tcard">
+          <p class="tcard-quote">"Medlock Solicitors handled our immigration application with complete professionalism. From start to finish, they kept us informed at every step. We received our visas without any complications — I cannot recommend them highly enough."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">Ahmad Raza</div><div class="tcard-title">Immigration Client, Manchester</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"We used Medlock for our commercial property acquisition in Manchester and the experience was exceptional. Their knowledge of UK commercial law is outstanding and the fees were very competitive. Highly recommended for any business matters."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">James Thornton</div><div class="tcard-title">Business Owner, Sheffield</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"The team at Medlock guided us through a complex family law matter with great sensitivity. They were always available to answer questions and the outcome was far better than we had hoped for."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">Priya Sharma</div><div class="tcard-title">Family Law Client, Manchester</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"Exceptional service from start to finish. Medlock helped us with our residential property purchase and made what could have been a stressful process feel completely manageable. Professional, prompt and very knowledgeable."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">Sarah &amp; David Chen</div><div class="tcard-title">Conveyancing Clients, Manchester</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"Having Medlock on our side during a challenging personal injury claim made all the difference. Their solicitors were determined, thorough, and achieved a settlement far beyond our expectations. Truly outstanding work."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">Mohammed Al-Farsi</div><div class="tcard-title">Personal Injury Client, Sheffield</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+        <div class="tcard">
+          <p class="tcard-quote">"I needed legal advice on setting up my limited company and protecting my intellectual property. Medlock's business law team were incredibly thorough. Their bilingual service was a real bonus for communicating with my partners overseas."</p>
+          <div class="tcard-author">
+            <div class="tcard-info"><div class="tcard-name">Wei Zhang</div><div class="tcard-title">Business Law Client, Manchester</div></div>
+            <div class="tcard-li"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="tnav-btn" id="tPrev"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+      <button class="tnav-btn" id="tNext"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FAQ
+════════════════════════════════════ -->
+<section class="faq" id="faq">
+  <!-- animated corner accents -->
+  <div class="faq-lines"></div>
+  <svg class="faq-accent faq-accent-tl" viewBox="0 0 180 180" fill="none">
+    <line x1="0" y1="40" x2="140" y2="40" class="faq-anim-line"/>
+    <line x1="40" y1="0" x2="40" y2="140" class="faq-anim-line"/>
+    <line x1="0" y1="80" x2="100" y2="80" class="faq-anim-line" style="opacity:.5"/>
+    <line x1="80" y1="0" x2="80" y2="100" class="faq-anim-line" style="opacity:.5"/>
+  </svg>
+  <svg class="faq-accent faq-accent-br" viewBox="0 0 180 180" fill="none">
+    <line x1="0" y1="40" x2="140" y2="40" class="faq-anim-line"/>
+    <line x1="40" y1="0" x2="40" y2="140" class="faq-anim-line"/>
+    <line x1="0" y1="80" x2="100" y2="80" class="faq-anim-line" style="opacity:.5"/>
+    <line x1="80" y1="0" x2="80" y2="100" class="faq-anim-line" style="opacity:.5"/>
+  </svg>
+
+  <div class="container">
+    <div class="faq-hdr reveal">
+      <p class="faq-eyebrow">Answers For Your Questions</p>
+      <h2>Frequently Asked Questions</h2>
+      <p>Answers to the most common questions we receive from clients about our services and process.</p>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-num">1</span>
+          <span class="faq-q">How do I book a free consultation with Medlock Solicitors?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 14 14"><path d="M2 4l5 5 5-5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>You can book a free initial consultation by calling our Manchester office on (0161) 505 1878 or our Sheffield office on (0114) 303 5478. Alternatively, email us at law@kormornicks.co.uk and one of our team will respond within one working day to arrange a convenient time.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-num">2</span>
+          <span class="faq-q">Which languages does Medlock Solicitors offer legal services in?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 14 14"><path d="M2 4l5 5 5-5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>We offer legal services in English, Mandarin Chinese, Cantonese, Punjabi and Urdu. Our multilingual team ensures that language is never a barrier to receiving expert legal advice.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-num">3</span>
+          <span class="faq-q">What are your fees and do you offer payment plans?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 14 14"><path d="M2 4l5 5 5-5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Our fees are competitive and transparent. We offer fixed-fee services for many matters such as conveyancing and immigration applications, as well as hourly-rate billing for more complex cases. Please visit our Fees page or contact us directly for a tailored quote.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          <span class="faq-num">4</span>
+          <span class="faq-q">Do you handle immigration cases for both individuals and businesses?</span>
+          <span class="faq-chevron"><svg viewBox="0 0 14 14"><path d="M2 4l5 5 5-5"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>Yes. We handle the full range of UK immigration matters including spouse and partner visas, student visas, skilled worker visas, business immigration, indefinite leave to remain and British citizenship applications, as well as immigration appeals and judicial reviews.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     CONTACT
+════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <span class="pill-b pill-navy">Don't Be Shy</span>
+        <h2>Reach Out</h2>
+        <p style="font-size:14.5px;line-height:1.8;color:var(--text-muted);margin-bottom:32px;">Whether you have a legal question or need immediate assistance, our expert solicitors are ready to help. Get in touch today for a free, no-obligation consultation.</p>
+        <div class="contact-row">
+          <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <span class="contact-row-text">Tel: 0161 796 7000<br>Fax: 0161 766 2225</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <span class="contact-row-text">law@kormornicks.co.uk</span>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <span class="contact-row-text">136 Park Lane, Whitefield, Manchester M45 7PX</span>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-form-row">
+          <div class="contact-form-group" style="margin-bottom:0"><label>Name</label><input type="text" placeholder="Enter Name"></div>
+          <div class="contact-form-group" style="margin-bottom:0"><label>Email</label><input type="email" placeholder="Enter Email"></div>
+        </div>
+        <div class="contact-form-group" style="margin-top:14px"><label>Subject</label><input type="text" placeholder="Enter Subject"></div>
+        <div class="contact-form-group"><label>Message</label><textarea placeholder="Enter Message..."></textarea></div>
+        <button class="btn btn-gold btn-send">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════ -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-box">
+      <!-- Big golden document icon, no wrapper bg -->
+      <div class="cta-icon-wrap">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="6" width="44" height="56" rx="6" fill="var(--gold)" opacity=".95"/>
+          <rect x="20" y="20" width="24" height="4" rx="2" fill="var(--navy)" opacity=".7"/>
+          <rect x="20" y="29" width="18" height="3" rx="1.5" fill="var(--navy)" opacity=".5"/>
+          <rect x="20" y="37" width="14" height="3" rx="1.5" fill="var(--navy)" opacity=".5"/>
+          <circle cx="48" cy="52" r="12" fill="var(--navy-light)" stroke="var(--gold)" stroke-width="2"/>
+          <path d="M44 52l2.5 2.5 5-5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="cta-text">
+        <h3>Schedule a free legal case evaluation</h3>
+        <p>Speak directly with one of our qualified solicitors. No obligation, no hidden fees — just expert legal guidance tailored to your situation.</p>
+      </div>
+      <div class="cta-action">
+        <a href="tel:01617967000" class="btn btn-gold">Schedule Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+
+    <!-- Inner 1: Logo + 4 nav columns -->
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="https://nejyjogwbbubeqkrgqat.supabase.co/storage/v1/object/public/claudedrop-images/uploads/1777977816932_vpqohc6.jpg" alt="Kormornicks Solicitors" style="opacity:1;" onerror="this.style.display='none'">
+        <span class="footer-logo-desc">A multilingual law firm providing expert legal services to individuals and businesses across the United Kingdom since 2009.</span>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Company</p>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#team">Meet the Team</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Practice Areas</p>
+        <ul>
+          <li><a href="#practice">Wills &amp; Probate</a></li>
+          <li><a href="#practice">Equity Release</a></li>
+          <li><a href="#practice">Conveyancing</a></li>
+          <li><a href="#practice">LPA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Our Services</p>
+        <ul>
+          <li><a href="#services">All Services</a></li>
+          <li><a href="#fees">Our Fees</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#contact">Free Consultation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Legal</p>
+        <ul>
+          <li><a href="#" onclick="showLegalPage('privacy');return false;">Privacy Policy</a></li>
+          <li><a href="#" onclick="showLegalPage('terms');return false;">Terms of Use</a></li>
+          <li><a href="#" onclick="showLegalPage('complaints');return false;">Complaints Procedure</a></li>
+          <li><a href="#" onclick="showLegalPage('cookies');return false;">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Inner 2: Description | Contact | Social -->
+    <div class="footer-mid">
+      <p class="footer-desc footer-desc-desktop">A multilingual law firm providing expert legal services to individuals and businesses across the United Kingdom since 2009. Regulated and authorised by the Solicitors Regulation Authority.</p>
+      <div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>Tel: 0161 796 7000<br>Fax: 0161 766 2225</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>law@kormornicks.co.uk</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>136 Park Lane, Whitefield, Manchester M45 7PX</span>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title" style="margin-bottom:16px;">Follow Us</p>
+        <div class="footer-socials">
+          <a class="fsoc-btn" href="#" aria-label="Twitter/X">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="fsoc-btn" href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round" stroke-width="2"/></svg>
+          </a>
+          <a class="fsoc-btn" href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a class="fsoc-btn" href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inner 3: Legal Links | Back to top | Copyright -->
+    <div class="footer-bot">
+      <div class="footer-bot-links">
+        <a href="#" onclick="showLegalPage('privacy');return false;">Privacy Policy</a>
+        <a href="#" onclick="showLegalPage('terms');return false;">Terms of Service</a>
+        <a href="#" onclick="showLegalPage('complaints');return false;">Complaints Procedure</a>
+        <a href="#" onclick="showLegalPage('cookies');return false;">Cookie Policy</a>
+      </div>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Back to Top
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 11V3M3 7l4-4 4 4"/></svg>
+      </button>
+      <p class="footer-bot-copy">© 2026 Kormornicks Solicitors. All Rights Reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+/* ══════════════════════════════════════════════════════════════
+   1. PRELOADER
+   Waits for logo to load → starts bar → dismisses
+   → then reveals hero images and content
+══════════════════════════════════════════════════════════════ */
+(function(){
+  const pre     = document.getElementById('preloader');
+  const fill    = document.getElementById('preBar');
+  const logoImg = pre ? pre.querySelector('img') : null;
+  let prog = 0, barRunning = false;
+
+  document.body.style.overflow = 'hidden';
+
+  function runBar(){
+    if(barRunning) return;
+    barRunning = true;
+    const iv = setInterval(()=>{
+      prog += Math.random() * 13 + 5;
+      if(prog >= 100) prog = 100;
+      fill.style.width = prog + '%';
+      if(prog >= 100){
+        clearInterval(iv);
+        setTimeout(dismiss, 550); // pause at 100% so user sees it
+      }
+    }, 75);
+  }
+
+  function dismiss(){
+    pre.classList.add('hidden');
+    document.body.style.overflow = '';
+
+    // Show hero images — both get hi-visible immediately
+    document.querySelectorAll('.hero-img img').forEach((img, i) => {
+      // Slight stagger between the two images
+      setTimeout(() => img.classList.add('hi-visible'), i * 180);
+    });
+
+    // Hero content fades in
+    setTimeout(() => {
+      document.querySelectorAll('.hero .reveal').forEach(el => {
+        el.classList.add('visible');
+      });
+    }, 120);
+  }
+
+  // Start bar only after logo is actually rendered
+  if(logoImg && !logoImg.complete){
+    logoImg.addEventListener('load',  () => setTimeout(runBar, 250));
+    logoImg.addEventListener('error', () => setTimeout(runBar, 250));
+    setTimeout(runBar, 3500); // absolute safety timeout
+  } else {
+    setTimeout(runBar, 280);
+  }
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   2. SMOOTH SCROLL — native CSS scroll-behavior:smooth handles this
+   JS smoothScroll removed — it was the friction source.
+   Nav offset handled by CSS scroll-margin-top on sections.
+══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   3. SCROLL PROGRESS BAR — throttled with RAF
+══════════════════════════════════════════════════════════════ */
+const pFill = document.getElementById('sprogress-fill');
+let progTicking = false;
+window.addEventListener('scroll', () => {
+  if(progTicking) return;
+  progTicking = true;
+  requestAnimationFrame(() => {
+    if(pFill){
+      const max = document.body.scrollHeight - window.innerHeight;
+      pFill.style.width = Math.min(window.scrollY / max * 100, 100) + '%';
+    }
+    progTicking = false;
+  });
+}, {passive: true});
+
+/* ══════════════════════════════════════════════════════════════
+   4. NAV SCROLL STATE — throttled
+══════════════════════════════════════════════════════════════ */
+const navEl = document.querySelector('.nav');
+let navTicking = false;
+window.addEventListener('scroll', () => {
+  if(navTicking) return;
+  navTicking = true;
+  requestAnimationFrame(() => {
+    if(navEl) navEl.classList.toggle('scrolled', window.scrollY > 60);
+    navTicking = false;
+  });
+}, {passive: true});
+
+/* ══════════════════════════════════════════════════════════════
+   5. HERO PARALLAX — removed, was causing scroll jank/friction
+══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   6. SCROLL REVEAL
+   Each element in a grid gets its own delay = index × step
+   Creates a smooth wave: element 1 → 2 → 3 → 4 etc.
+   Slow 1.1s cubic transition — very smooth fade+rise
+══════════════════════════════════════════════════════════════ */
+
+// Apply reveal with per-element stagger to grouped items
+function staggerReveal(selector, stepMs){
+  document.querySelectorAll(selector).forEach((el, i) => {
+    el.classList.add('reveal');
+    // Inline delay overrides any CSS class delay
+    el.style.transitionDelay = (i * stepMs / 1000).toFixed(2) + 's';
+  });
+}
+
+// Per-element staggered groups — each comes in one after another
+staggerReveal('.pcard',    110); // service cards: 0ms, 110ms, 220ms, 330ms…
+staggerReveal('.wcard',    130); // why cards
+staggerReveal('.tmem',     120); // team members
+staggerReveal('.faq-item', 110); // faq rows
+staggerReveal('.fitem',    100); // feature items
+staggerReveal('.tcard',    100); // testimonial cards
+
+// Section headers and layout panels — simple single reveal, no stagger
+function simpleReveal(selector){
+  document.querySelectorAll(selector).forEach(el => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = '0s';
+  });
+}
+[
+  '.practice-hdr', '.team-hdr', '.testi-hdr', '.faq-hdr',
+  '.why-left', '.why-grid',
+  '.features-left', '.flist',
+  '.contact-left', '.contact-right',
+  '.cta-box'
+].forEach(simpleReveal);
+
+// Also reveal about section children
+document.querySelectorAll('.about-inner .pill-b, .about-inner h2, .about-inner .about-text').forEach((el, i) => {
+  el.classList.add('reveal');
+  el.style.transitionDelay = (i * 0.12).toFixed(2) + 's';
+});
+
+// The observer — fires once element enters viewport
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target); // only animate once
+    }
+  });
+}, {
+  threshold:   0.07,
+  rootMargin: '0px 0px -24px 0px'
+});
+
+// Observe all reveal elements except hero (handled by preloader)
+document.querySelectorAll('.reveal').forEach(el => {
+  if(!el.closest('.hero')) revealObs.observe(el);
+});
+
+/* ══════════════════════════════════════════════════════════════
+   7. COUNTER ANIMATION — stats count up on enter
+══════════════════════════════════════════════════════════════ */
+const statDefs = [{t:500,s:'+'},{t:15,s:'+'},{t:6,s:''}];
+let counted = false;
+
+new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting || counted) return;
+    counted = true;
+    document.querySelectorAll('.astat-value').forEach((el, i) => {
+      const {t, s} = statDefs[i] || {t:0, s:''};
+      let cur = 0;
+      const step = t / 60;
+      const iv = setInterval(() => {
+        cur = Math.min(cur + step, t);
+        el.textContent = Math.round(cur) + s;
+        if(cur >= t) clearInterval(iv);
+      }, 22);
+    });
+  });
+}, {threshold: 0.5}).observe(document.querySelector('.astat') || document.body);
+
+/* ══════════════════════════════════════════════════════════════
+   8. CURSOR GLOW — gold glow on dark sections, desktop only
+══════════════════════════════════════════════════════════════ */
+const glowEl = document.getElementById('cglow');
+let glowOn = false;
+window.addEventListener('mousemove', e => {
+  if(window.innerWidth <= 768 || !glowEl) return;
+  glowEl.style.left = e.clientX + 'px';
+  glowEl.style.top  = e.clientY + 'px';
+  const inDark = ['.hero','#team','.faq'].some(sel => {
+    const sec = document.querySelector(sel);
+    if(!sec) return false;
+    const r = sec.getBoundingClientRect();
+    return e.clientY >= r.top && e.clientY <= r.bottom;
+  });
+  if(inDark !== glowOn){
+    glowOn = inDark;
+    glowEl.style.opacity = inDark ? '1' : '0';
+  }
+}, {passive: true});
+
+/* ══════════════════════════════════════════════════════════════
+   9. BUTTON RIPPLE — click effect
+══════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const r    = document.createElement('span');
+    r.className = 'ripple-el';
+    const rect  = btn.getBoundingClientRect();
+    const size  = Math.max(rect.width, rect.height);
+    r.style.cssText = [
+      `width:${size}px`,
+      `height:${size}px`,
+      `left:${e.clientX - rect.left - size / 2}px`,
+      `top:${e.clientY - rect.top - size / 2}px`
+    ].join(';');
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 650);
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   10. IMAGE FADE IN — non-hero images only
+       Hero images handled by preloader dismiss
+══════════════════════════════════════════════════════════════ */
+document.querySelectorAll('img').forEach(img => {
+  if(img.closest('.hero-img')) return; // skip hero images
+  img.classList.add('fi');
+  if(img.complete && img.naturalWidth > 0){
+    img.classList.add('loaded');
+  } else {
+    img.addEventListener('load', () => img.classList.add('loaded'));
+  }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   11. BACK TO TOP
+══════════════════════════════════════════════════════════════ */
+const btBtn = document.querySelector('.footer-back-top');
+if(btBtn) btBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ══════════════════════════════════════════════════════════════
+   12. FAQ ACCORDION — smooth open/close
+══════════════════════════════════════════════════════════════ */
+function toggleFaq(btn){
+  const item   = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   13. MOBILE NAV DRAWER
+══════════════════════════════════════════════════════════════ */
+const burgerEl = document.getElementById('burger');
+const drawerEl = document.getElementById('drawer');
+burgerEl.addEventListener('click', () => {
+  const open = drawerEl.classList.toggle('is-open');
+  burgerEl.classList.toggle('is-open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+drawerEl.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    drawerEl.classList.remove('is-open');
+    burgerEl.classList.remove('is-open');
+    document.body.style.overflow = '';
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   14. TESTIMONIALS — Pure RAF pixel scroll, no stepping
+   Continuous, smooth, infinite loop.
+   Desktop: ~48px/s showing 2+ cards
+   Mobile:  ~36px/s showing 1 card
+   Pause on hover. Drag to scrub.
+══════════════════════════════════════════════════════════════ */
+(function(){
+  const wrap  = document.querySelector('.testi-slider-wrap');
+  const track = document.getElementById('slider');
+  if(!wrap || !track) return;
+
+  // Clone cards: 3 full sets for seamless loop
+  const origCards = Array.from(track.children);
+  const N = origCards.length;
+  origCards.forEach(c => track.appendChild(c.cloneNode(true)));
+  origCards.forEach(c => track.appendChild(c.cloneNode(true)));
+
+  // Flat flex layout, no transitions on track
+  track.style.cssText = [
+    'display:flex',
+    'transition:none',
+    'will-change:transform',
+    'backface-visibility:hidden'
+  ].join(';');
+
+  const isMob = () => window.innerWidth <= 768;
+
+  function cardWidth(){
+    return isMob()
+      ? wrap.offsetWidth * 0.85 + 18
+      : wrap.offsetWidth * 0.47 + 18;
+  }
+
+  function resizeCards(){
+    const cw = cardWidth() - 18;
+    Array.from(track.children).forEach(c => {
+      c.style.flex       = `0 0 ${cw}px`;
+      c.style.minWidth   = `${cw}px`;
+      c.style.maxWidth   = `${cw}px`;
+      c.style.marginRight = '18px';
+    });
+  }
+  resizeCards();
+
+  const DESK = 48; // px per second
+  const MOB  = 36;
+
+  let posX    = 0;
+  let lastTs  = null;
+  let paused  = false;
+  let isDrag  = false;
+  let dragX0  = 0;
+  let dragP0  = 0;
+
+  function loopW(){ return N * cardWidth(); }
+
+  function wrap_pos(p){
+    const lw = loopW();
+    return ((p % lw) + lw) % lw;
+  }
+
+  function tick(ts){
+    if(!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05); // cap dt to avoid big jumps
+    lastTs = ts;
+
+    if(!paused && !isDrag){
+      posX = wrap_pos(posX + (isMob() ? MOB : DESK) * dt);
+    }
+
+    track.style.transform = `translateX(-${posX}px)`;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // Pause on hover
+  wrap.addEventListener('mouseenter', () => { paused = true;  lastTs = null; });
+  wrap.addEventListener('mouseleave', () => { paused = false; lastTs = null; });
+
+  // Prev / Next buttons
+  document.getElementById('tNext').addEventListener('click', () => {
+    posX = wrap_pos(posX + cardWidth()); lastTs = null;
+  });
+  document.getElementById('tPrev').addEventListener('click', () => {
+    posX = wrap_pos(posX - cardWidth()); lastTs = null;
+  });
+
+  // Mouse drag
+  wrap.addEventListener('mousedown', e => {
+    isDrag = true; dragX0 = e.clientX; dragP0 = posX;
+    wrap.style.cursor = 'grabbing'; e.preventDefault();
+  });
+  window.addEventListener('mousemove', e => {
+    if(!isDrag) return;
+    posX = wrap_pos(dragP0 + (dragX0 - e.clientX));
+  });
+  window.addEventListener('mouseup', () => {
+    if(!isDrag) return;
+    isDrag = false; wrap.style.cursor = 'grab'; lastTs = null;
+  });
+
+  // Touch drag
+  wrap.addEventListener('touchstart', e => {
+    isDrag = true; dragX0 = e.touches[0].clientX; dragP0 = posX;
+  }, {passive: true});
+  wrap.addEventListener('touchmove', e => {
+    if(!isDrag) return;
+    posX = wrap_pos(dragP0 + (dragX0 - e.touches[0].clientX));
+  }, {passive: true});
+  wrap.addEventListener('touchend', () => {
+    isDrag = false; lastTs = null;
+  });
+
+  let rzTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(() => { resizeCards(); lastTs = null; }, 150);
+  });
+})();
+</script>
+<!-- ════════════════════════════════════
+     LEGAL PAGES MODAL
+════════════════════════════════════ -->
+<div id="legalModal" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);overflow-y:auto;padding:40px 20px;">
+  <div style="max-width:800px;margin:0 auto;background:#fff;border-radius:16px;padding:48px;position:relative;">
+    <button onclick="closeLegalPage()" style="position:absolute;top:20px;right:20px;background:var(--navy);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">×</button>
+    <div id="legalContent"></div>
+  </div>
+</div>
+
+<script>
+/* ══ LEGAL PAGES ══ */
+const legalPages = {
+  privacy: `<h2 style="font-family:var(--serif);font-size:2rem;color:var(--navy);margin-bottom:24px;">Privacy Policy</h2>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;"><strong>Last updated: January 2026</strong></p>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Kormornicks Solicitors ("we", "us", "our") is committed to protecting your personal information. This policy explains how we collect, use, and safeguard data you provide to us.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Information We Collect</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">We collect personal data you provide directly (name, email, phone, enquiry details) when you contact us or use our website. We may also collect anonymised usage data to improve our services.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">How We Use Your Data</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">We use your data to respond to enquiries, provide legal services, fulfil our professional obligations, and improve our website. We do not sell your data to third parties.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Data Retention</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">We retain client data for a minimum of 6 years after the conclusion of a matter, in line with SRA requirements. General enquiry data is held for 12 months.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Your Rights</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Under GDPR you have the right to access, correct, delete, or restrict processing of your personal data. To exercise these rights, please contact us at law@kormornicks.co.uk.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Contact</h3>
+<p style="color:var(--text-mid);line-height:1.8;">For privacy-related enquiries: <strong>law@kormornicks.co.uk</strong> | 136 Park Lane, Whitefield, Manchester M45 7PX</p>`,
+
+  terms: `<h2 style="font-family:var(--serif);font-size:2rem;color:var(--navy);margin-bottom:24px;">Terms of Use</h2>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;"><strong>Last updated: January 2026</strong></p>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">By accessing this website, you agree to be bound by these Terms of Use. Please read them carefully.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Use of Website</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">This website is provided for informational purposes only. The content does not constitute legal advice. You should always seek independent legal advice tailored to your specific circumstances.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Intellectual Property</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">All content on this website, including text, images, and design, is the property of Kormornicks Solicitors and is protected by copyright law. You may not reproduce any content without prior written permission.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Limitation of Liability</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">We accept no liability for any loss or damage arising from use of or reliance on the information on this website. External links are provided for convenience only and we are not responsible for their content.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Governing Law</h3>
+<p style="color:var(--text-mid);line-height:1.8;">These terms are governed by the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales.</p>`,
+
+  complaints: `<h2 style="font-family:var(--serif);font-size:2rem;color:var(--navy);margin-bottom:24px;">Complaints Procedure</h2>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">We are committed to providing an excellent service. If you are dissatisfied, please follow the procedure below.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Step 1 — Contact Us Directly</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">In the first instance, please raise your concern with the solicitor handling your matter, or write to our Complaints Partner at: <strong>136 Park Lane, Whitefield, Manchester M45 7PX</strong> or email <strong>law@kormornicks.co.uk</strong>.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Step 2 — Formal Investigation</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">We will acknowledge your complaint within 3 working days and aim to provide a full response within 28 days. We will investigate thoroughly and keep you informed of progress.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Step 3 — Legal Ombudsman</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">If you remain dissatisfied after our final response, you may refer your complaint to the Legal Ombudsman (LeO) within 6 months of our final response. Contact LeO at: <strong>PO Box 6806, Wolverhampton WV1 9WJ</strong> | Tel: 0300 555 0333 | legalombudsman.org.uk</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">SRA</h3>
+<p style="color:var(--text-mid);line-height:1.8;">You may also report concerns about our conduct to the Solicitors Regulation Authority at sra.org.uk/consumers/problems.</p>`,
+
+  cookies: `<h2 style="font-family:var(--serif);font-size:2rem;color:var(--navy);margin-bottom:24px;">Cookie Policy</h2>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;"><strong>Last updated: January 2026</strong></p>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">This website uses cookies to enhance your browsing experience. This policy explains what cookies we use and why.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">What Are Cookies?</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;">Cookies are small text files placed on your device by websites you visit. They help websites function correctly and provide information to the website owner.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Cookies We Use</h3>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:8px;"><strong>Essential cookies:</strong> Required for the website to function. These cannot be disabled.</p>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:8px;"><strong>Analytics cookies:</strong> Help us understand how visitors use our site (e.g. Google Analytics). Data is anonymised.</p>
+<p style="color:var(--text-mid);line-height:1.8;margin-bottom:16px;"><strong>Preference cookies:</strong> Remember your settings and preferences for future visits.</p>
+<h3 style="font-family:var(--serif);font-size:1.3rem;color:var(--navy);margin:24px 0 12px;">Managing Cookies</h3>
+<p style="color:var(--text-mid);line-height:1.8;">You can control cookies through your browser settings. Disabling cookies may affect the functionality of some parts of this website. For more information visit allaboutcookies.org.</p>`
+};
+
+function showLegalPage(page) {
+  document.getElementById('legalContent').innerHTML = legalPages[page] || '';
+  const modal = document.getElementById('legalModal');
+  modal.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  modal.scrollTop = 0;
+}
+
+function closeLegalPage() {
+  document.getElementById('legalModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Close modal on backdrop click
+document.getElementById('legalModal').addEventListener('click', function(e) {
+  if (e.target === this) closeLegalPage();
+});
+
+// Close modal on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLegalPage();
+});
+
+/* ══ CONTACT FORM SUBMISSION ══ */
+(function(){
+  const sendBtn = document.querySelector('.btn-send');
+  if (!sendBtn) return;
+  sendBtn.addEventListener('click', function() {
+    const form = this.closest('.contact-right');
+    const name = form.querySelector('input[placeholder="Enter Name"]').value.trim();
+    const email = form.querySelector('input[placeholder="Enter Email"]').value.trim();
+    const msg = form.querySelector('textarea').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in your name, email and message.');
+      return;
+    }
+    this.textContent = 'Message Sent! ✓';
+    this.style.background = '#16a34a';
+    this.disabled = true;
+    setTimeout(() => {
+      this.innerHTML = 'Send Message →';
+      this.style.background = '';
+      this.disabled = false;
+      form.querySelectorAll('input, textarea').forEach(el => el.value = '');
+    }, 3000);
+  });
+})();
+</script>
+</body></html>
